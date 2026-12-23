@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feathered by Nature</title>
+  <meta name="description" content="Birding in Pennsylvania and beyond.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 01 Header -->
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Feathered by Nature, home">
+      <img class="brand__feather" src="assets/images/feather-logo.png" width="1024" height="1536" alt="">
+      <span class="brand__wordmark">Feathered<br>by Nature</span>
+    </a>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <img src="assets/icons/menu.svg" width="28" height="28" alt="">
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#watch">Watch</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- 02 Hero -->
+    <section class="hero">
+      <img class="hero__photo" src="assets/images/pileated-woodpecker-sunrise.png" width="1672" height="941"
+           alt="A Pileated Woodpecker on a mossy tree trunk with sunrise light through the forest" fetchpriority="high">
+      <div class="hero__gradient" aria-hidden="true"></div>
+      <img class="hero__branch" src="assets/images/hero-branch.png" width="627" height="627" alt="">
+      <img class="hero__fern" src="assets/images/hero-fern.png" width="627" height="627" alt="">
+
+      <div class="hero__content">
+        <h1 class="hero__title">Feathered<br>by Nature</h1>
+        <p class="hero__lede">Birding in Pennsylvania and beyond.</p>
+        <a class="cta cta--watch" href="#watch">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="assets/icons/play-20.svg" width="20" height="20">
+            <img src="assets/icons/play-24.svg" width="24" height="24" alt="">
+          </picture>
+          Watch videos
+        </a>
+      </div>
+
+      <picture class="hero__curve" aria-hidden="true">
+        <source media="(max-width: 599px)" srcset="assets/icons/woodland-curve-mobile.svg" width="391" height="29">
+        <source media="(max-width: 1023px)" srcset="assets/icons/woodland-curve-tablet.svg" width="769" height="29">
+        <img src="assets/icons/woodland-curve-desktop.svg" width="1441" height="29" alt="">
+      </picture>
+    </section>
+
+    <!-- 03 Latest videos -->
+    <section class="section videos" id="watch" aria-labelledby="videos-title">
+      <img class="videos__sprig videos__sprig--left" src="assets/images/videos-left.png" width="627" height="627" alt="">
+      <img class="videos__sprig videos__sprig--right" src="assets/images/videos-right.png" width="627" height="627" alt="">
+
+      <h2 class="section-title" id="videos-title">Latest videos</h2>
+
+      <ul class="video-grid">
+        <li>
+          <div class="video-card">
+            <span class="video-card__thumb">
+              <img src="assets/images/ruby-throated-hummingbird.png" width="1536" height="1024" loading="lazy"
+                   alt="Ruby-throated Hummingbird hovering by red flowers">
+              <span class="play-badge" aria-hidden="true">
+                <picture>
+                  <source media="(max-width: 1023px)" srcset="assets/icons/play-triangle-25.svg" width="25" height="25">
+                  <img src="assets/icons/play-triangle-32.svg" width="32" height="32" alt="">
+                </picture>
+              </span>
+            </span>
+            <span class="video-card__caption">At the feeder</span>
+          </div>
+        </li>
+        <li>
+          <div class="video-card">
+            <span class="video-card__thumb">
+              <img src="assets/images/blue-jay.png" width="1536" height="1024" loading="lazy"
+                   alt="Blue Jay perched on a branch">
+              <span class="play-badge" aria-hidden="true">
+                <picture>
+                  <source media="(max-width: 1023px)" srcset="assets/icons/play-triangle-25.svg" width="25" height="25">
+                  <img src="assets/icons/play-triangle-32.svg" width="32" height="32" alt="">
+                </picture>
+              </span>
+            </span>
+            <span class="video-card__caption">A closer look</span>
+          </div>
+        </li>
+        <li>
+          <div class="video-card">
+            <span class="video-card__thumb">
+              <img src="assets/images/barred-owl.png" width="1536" height="1024" loading="lazy"
+                   alt="Barred Owl perched on a branch at dusk">
+              <span class="play-badge" aria-hidden="true">
+                <picture>
+                  <source media="(max-width: 1023px)" srcset="assets/icons/play-triangle-25.svg" width="25" height="25">
+                  <img src="assets/icons/play-triangle-32.svg" width="32" height="32" alt="">
+                </picture>
+              </span>
+            </span>
+            <span class="video-card__caption">Owls at dusk</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 04 About Alyssa -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <img class="about__binoculars" src="assets/images/about-binoculars.png" width="1200" height="724" loading="lazy" alt="">
+      <img class="about__mushrooms" src="assets/images/about-mushrooms.png" width="972" height="724" loading="lazy" alt="">
+      <div class="about__intro">
+        <h2 class="about__title" id="about-title">Hi, I’m Alyssa</h2>
+        <p class="about__text">I’ve been watching hummingbirds since I was seven. Come birding with me.</p>
+      </div>
+    </section>
+
+    <!-- 05 Photo gallery -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <h2 class="section-title" id="gallery-title">Photo gallery</h2>
+      <ul class="photo-grid">
+        <li><img src="assets/images/eastern-bluebird.png" width="1024" height="1536" loading="lazy" alt="Eastern Bluebird perched on a weathered post"></li>
+        <li><img src="assets/images/yellow-warbler.png" width="1024" height="1536" loading="lazy" alt="Yellow Warbler on a blossoming branch"></li>
+        <li><img src="assets/images/great-blue-heron.png" width="1024" height="1536" loading="lazy" alt="Great Blue Heron standing in shallow water"></li>
+      </ul>
+    </section>
+
+    <!-- 06 Follow along -->
+    <section class="section follow" aria-labelledby="follow-title">
+      <h2 class="section-title" id="follow-title">Follow along</h2>
+      <ul class="social-links">
+        <li>
+          <a class="social-link" href="https://www.instagram.com/featheredbynature/" target="_blank" rel="noopener">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/icons/instagram-33.svg" width="33" height="33">
+              <img src="assets/icons/instagram-42.svg" width="42" height="42" alt="">
+            </picture>
+            <span>Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.youtube.com/@featheredbynature" target="_blank" rel="noopener">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/icons/youtube-33.svg" width="33" height="33">
+              <img src="assets/icons/youtube-42.svg" width="42" height="42" alt="">
+            </picture>
+            <span>YouTube</span>
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.tiktok.com/@featheredbynature" target="_blank" rel="noopener">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/icons/tiktok-33.svg" width="33" height="33">
+              <img src="assets/icons/tiktok-42.svg" width="42" height="42" alt="">
+            </picture>
+            <span>TikTok</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 07 Illustrated landscape -->
+    <div class="landscape">
+      <img src="assets/images/woodland-hills.png" width="2172" height="724" loading="lazy" alt="">
+    </div>
+  </main>
+
+  <!-- 08 Footer / Contact -->
+  <footer class="site-footer" id="contact">
+    <!-- TODO: contact destination needed (email address or contact form URL) -->
+    <a class="cta cta--contact" href="#">Get in touch</a>
+    <p class="copyright">© Feathered by Nature</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
