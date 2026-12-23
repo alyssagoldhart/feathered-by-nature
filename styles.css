@@ -1,0 +1,577 @@
+/* Feathered by Nature
+   Built from the Figma frames "Desktop · 1440 px", "Tablet · 768 px" and "Mobile · 390 px".
+   Breakpoints: desktop ≥ 1024px, tablet 600–1023px, mobile < 600px. */
+
+:root {
+  /* Colour tokens (Figma variables) */
+  --soft-ivory: #f8f5ec;
+  --feather-charcoal: #202a2c;
+  --woodland-teal: #007e7e;
+  --botanical-teal: #309898;
+  --maple-orange: #ff7610;
+  --spring-bud: #c7dc54;
+  --white: #fff;
+  --black: #000;
+
+  --font-display: "Mountains of Christmas", cursive;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--soft-ivory);
+  color: var(--feather-charcoal);
+  font-family: var(--font-body);
+  overflow-x: clip; /* decorative art bleeds past the edges by a few px */
+}
+
+img { display: block; max-width: 100%; }
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 3px solid var(--maple-orange);
+  outline-offset: 3px;
+}
+
+/* ---------- 01 Header ---------- */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 136px;
+  padding: 0 80px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.brand__feather {
+  width: 65px;
+  height: 97.5px;
+  object-fit: contain;
+}
+
+.brand__wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 38px;
+  color: var(--woodland-teal);
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--woodland-teal);
+  white-space: nowrap;
+}
+
+.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- Shared: CTAs ---------- */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--feather-charcoal);
+  white-space: nowrap;
+}
+
+.cta--watch { background: var(--maple-orange); }
+.cta--contact { background: var(--spring-bud); }
+
+/* ---------- Shared: section titles ---------- */
+
+.section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 80px;
+  color: var(--woodland-teal);
+  white-space: nowrap;
+}
+
+.section-title::before,
+.section-title::after {
+  content: "";
+  flex: none;
+  width: 224px;
+  height: 1px;
+  background: var(--botanical-teal);
+}
+
+/* ---------- 02 Hero ---------- */
+
+.hero {
+  position: relative;
+  height: 760px;
+  overflow: hidden;
+  background: var(--feather-charcoal);
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.38) 34%,
+    rgba(0, 0, 0, 0) 68%,
+    rgba(0, 0, 0, 0) 100%);
+}
+
+.hero__branch,
+.hero__fern {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.hero__branch { left: -48px; top: -92px; width: 614px; height: 614px; }
+.hero__fern   { left: -26px; top: 548px; width: 248px; height: 248px; }
+
+.hero__content {
+  position: absolute;
+  left: 10.5556%; /* 152px at 1440 */
+  top: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 120px;
+  line-height: 116px;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.hero__lede {
+  font-size: 24px;
+  line-height: 34px;
+  color: var(--soft-ivory);
+}
+
+.hero__curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -17.5px;
+}
+
+.hero__curve img {
+  width: 100%;
+  height: 29px;
+  max-width: none;
+}
+
+/* ---------- 03 Latest videos ---------- */
+
+.videos {
+  padding: 72px 84px 84px;
+}
+
+.videos__sprig {
+  position: absolute;
+  width: 193px;
+  height: 193px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.videos__sprig--left  { left: -6px;  top: -30px; }
+.videos__sprig--right { right: -7px; top: -38px; }
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1272px;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-card__thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 4px solid var(--black);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.video-card__thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--white);
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.27); /* #00000045 */
+}
+
+.video-card__caption {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--feather-charcoal);
+  white-space: nowrap;
+}
+
+/* ---------- 04 About Alyssa ---------- */
+
+.about {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+}
+
+.about__binoculars,
+.about__mushrooms {
+  position: absolute;
+  bottom: -4px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.about__binoculars { left: -18px;  width: min(48.3333vw, 696px); }
+.about__mushrooms  { right: -14px; width: min(33.8889vw, 488px); }
+
+.about__intro {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - 16px); /* 704px at 1440 */
+  top: 66px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 42px; /* 2px divider + 40px gap */
+}
+
+.about__intro::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 184px;
+  background: var(--botanical-teal);
+}
+
+.about__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 72px;
+  color: var(--woodland-teal);
+  white-space: nowrap;
+}
+
+.about__text {
+  width: 360px;
+  font-size: 24px;
+  line-height: 34px;
+}
+
+/* ---------- 05 Photo gallery ---------- */
+
+.gallery {
+  padding: 56px 108px 0;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1224px;
+}
+
+.photo-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 4px solid var(--black);
+  border-radius: 20px;
+}
+
+/* ---------- 06 Follow along ---------- */
+
+.follow {
+  padding-top: 72px;
+  gap: 32px;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+}
+
+.social-links li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  min-height: 88px;
+}
+
+/* 1px teal platform separator between links */
+.social-links li + li {
+  width: 201px;
+  border-left: 1px solid var(--botanical-teal);
+}
+
+.social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--feather-charcoal);
+}
+
+/* ---------- 07 Illustrated landscape ---------- */
+
+.landscape img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: contain;
+}
+
+/* ---------- 08 Footer / Contact ---------- */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  height: 104px;
+  background: var(--woodland-teal);
+}
+
+.copyright {
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--soft-ivory);
+  white-space: nowrap;
+}
+
+/* =====================================================
+   Tablet · 768 px  (600–1023px)
+   ===================================================== */
+
+@media (max-width: 1023px) {
+  .site-header { height: 96px; padding: 0 32px; }
+  .brand { gap: 0; }
+  .brand__feather { width: 50px; height: 75px; }
+  .brand__wordmark { font-size: 34px; line-height: 31px; }
+
+  .menu-button { display: flex; }
+
+  /* Collapsed navigation, opened by the menu button */
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 32px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 200px;
+    padding: 8px 24px;
+    background: var(--soft-ivory);
+    border: 1px solid var(--botanical-teal);
+    border-radius: 20px;
+  }
+  .site-nav.is-open { display: flex; }
+
+  .cta { padding: 12px 24px; font-size: 18px; line-height: 24px; }
+
+  .section { gap: 32px; }
+  .section-title { gap: 24px; font-size: 54px; line-height: 64px; }
+  .section-title::before,
+  .section-title::after { width: 104px; }
+
+  .hero { height: 536px; }
+  .hero__photo { object-position: 100% 50%; }
+  .hero__branch { left: -30px; top: -52px; width: 344px; height: 344px; }
+  .hero__fern   { left: -14px; top: 402px; width: 156px; height: 156px; }
+  .hero__content { left: 64px; top: 145px; gap: 16px; }
+  .hero__title { font-size: 88px; line-height: 84px; }
+  .hero__lede { font-size: 20px; line-height: 28px; }
+
+  .videos { padding: 56px 32px 64px; }
+  .videos__sprig { width: 116px; height: 116px; }
+  .videos__sprig--left  { left: -7px; top: -16px; }
+  .videos__sprig--right { right: -9px; top: -22px; }
+  .video-grid { gap: 16px; }
+  .play-badge { width: 52px; height: 52px; }
+  .video-card__caption { font-size: 16px; line-height: 24px; }
+
+  .about { height: 392px; }
+  .about__binoculars { left: 20px; width: 336px; }
+  .about__mushrooms  { right: -8px; width: 250px; }
+  .about__intro { left: calc(50% - 200px); top: 16px; gap: 8px; padding-left: 26px; }
+  .about__intro::before { height: 140px; }
+  .about__title { font-size: 51px; line-height: 60px; }
+  .about__text { width: 340px; font-size: 20px; line-height: 28px; }
+
+  .gallery { padding: 48px 32px 0; }
+  .photo-grid { gap: 16px; }
+
+  .follow { padding-top: 64px; gap: 24px; }
+  .social-links li { width: 150px; }
+  .social-links li + li { width: 151px; }
+  .social-links li { min-height: 64px; }
+  .social-link { font-size: 16px; line-height: 24px; }
+
+  .site-footer { height: 96px; gap: 24px; }
+  .copyright { font-size: 17px; line-height: 24px; }
+}
+
+/* =====================================================
+   Mobile · 390 px  (< 600px)
+   ===================================================== */
+
+@media (max-width: 599px) {
+  .site-header { height: 80px; padding: 0 24px; }
+  .brand__feather { width: 42px; height: 63px; }
+  .brand__wordmark { font-size: 28px; line-height: 25px; }
+  .site-nav { right: 24px; }
+
+  .section { gap: 24px; }
+  .section-title { gap: 16px; font-size: 40px; line-height: 48px; }
+  .section-title::before,
+  .section-title::after { width: 40px; }
+
+  .hero { height: 576px; }
+  .hero__photo { object-position: 89.33% 50%; }
+  .hero__gradient {
+    background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.02) 0%,
+      rgba(0, 0, 0, 0.05) 28%,
+      rgba(0, 0, 0, 0.53) 50%,
+      rgba(0, 0, 0, 0.8) 82%,
+      rgba(0, 0, 0, 0.7) 100%);
+  }
+  .hero__branch { left: -13px; top: -24px; width: 170px; height: 170px; }
+  .hero__fern   { left: -9px; top: 497px; width: 88px; height: 88px; }
+  .hero__content { left: 28px; right: 28px; top: 287px; }
+  .hero__title { font-size: 60px; line-height: 58px; }
+  .hero__lede { font-size: 17px; line-height: 25px; }
+
+  .videos { padding: 56px 24px; }
+  .videos__sprig { width: 72px; height: 72px; }
+  .videos__sprig--left  { left: -7px; top: -12px; }
+  .videos__sprig--right { right: -7px; top: -14px; }
+  .video-grid { grid-template-columns: 1fr; gap: 24px; }
+
+  .about { height: 362px; }
+  .about__binoculars { left: -6px; width: 240px; }
+  .about__mushrooms  { right: -1px; width: 165px; }
+  .about__intro { left: 24px; top: 8px; padding-left: 18px; }
+  .about__intro::before { height: 132px; }
+  .about__title { font-size: 43px; line-height: 52px; }
+  .about__text { width: 278px; font-size: 18px; line-height: 26px; }
+
+  .gallery { padding: 40px 24px 0; }
+  .photo-grid { grid-template-columns: 1fr; }
+
+  .social-links li { width: 108px; }
+  .social-links li + li { width: 109px; }
+
+  .site-footer { gap: 16px; }
+  .copyright { font-size: 14px; line-height: 20px; }
+}
