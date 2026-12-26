@@ -47,33 +47,49 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- 01 Header ---------- */
 
+/* Departs from the Figma frames by request: shorter, sticky, one-line wordmark,
+   underline hover/active states and a pill Contact button. */
+
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 136px;
-  padding: 0 80px;
+  height: 88px;
+  padding: 0 max(80px, calc((100% - 1280px) / 2));
+  background: rgba(248, 245, 236, 0.92); /* soft ivory */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: box-shadow 0.25s ease;
 }
+
+.site-header.is-scrolled {
+  box-shadow: 0 1px 0 rgba(48, 152, 152, 0.25), 0 6px 20px rgba(32, 42, 44, 0.08);
+}
+
+/* Sticky header must not cover section tops when jumping to them */
+section[id],
+footer[id] { scroll-margin-top: 88px; }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .brand__feather {
-  width: 65px;
-  height: 97.5px;
+  width: 40px;
+  height: 60px;
   object-fit: contain;
 }
 
 .brand__wordmark {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 42px;
-  line-height: 38px;
+  font-size: 36px;
+  line-height: 1;
   color: var(--woodland-teal);
   white-space: nowrap;
 }
@@ -81,18 +97,62 @@ a { color: inherit; text-decoration: none; }
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 48px;
+  gap: 36px;
 }
 
 .site-nav a {
+  position: relative;
   display: flex;
   align-items: center;
-  height: 48px;
+  height: 44px;
   font-weight: 600;
-  font-size: 22px;
-  line-height: 28px;
-  color: var(--woodland-teal);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0.01em;
+  color: var(--feather-charcoal);
   white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+/* Animated underline */
+.site-nav a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--maple-orange);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.site-nav a:not(.nav-cta):hover,
+.site-nav a[aria-current="true"] { color: var(--woodland-teal); }
+
+.site-nav a:not(.nav-cta):hover::after,
+.site-nav a[aria-current="true"]::after { transform: scaleX(1); }
+
+.site-nav .nav-cta {
+  padding: 0 24px;
+  border-radius: 100px;
+  background: var(--woodland-teal);
+  color: var(--soft-ivory);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.site-nav .nav-cta:hover {
+  background: #006a6a;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-nav a,
+  .site-nav a::after,
+  .site-nav .nav-cta { transition: none; }
 }
 
 .menu-button {
@@ -173,7 +233,7 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: 50% 20%; /* keeps the woodpecker's head in frame on very wide screens */
 }
 
 .hero__gradient {
@@ -453,10 +513,11 @@ a { color: inherit; text-decoration: none; }
    ===================================================== */
 
 @media (max-width: 1023px) {
-  .site-header { height: 96px; padding: 0 32px; }
-  .brand { gap: 0; }
-  .brand__feather { width: 50px; height: 75px; }
-  .brand__wordmark { font-size: 34px; line-height: 31px; }
+  .site-header { height: 72px; padding: 0 32px; }
+  section[id], footer[id] { scroll-margin-top: 72px; }
+  .brand { gap: 6px; }
+  .brand__feather { width: 32px; height: 48px; }
+  .brand__wordmark { font-size: 30px; }
 
   .menu-button { display: flex; }
 
@@ -470,11 +531,13 @@ a { color: inherit; text-decoration: none; }
     align-items: stretch;
     gap: 0;
     min-width: 200px;
-    padding: 8px 24px;
+    padding: 12px 20px 16px;
     background: var(--soft-ivory);
-    border: 1px solid var(--botanical-teal);
+    border: 1px solid rgba(48, 152, 152, 0.4);
     border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(32, 42, 44, 0.12);
   }
+  .site-nav .nav-cta { justify-content: center; margin-top: 8px; }
   .site-nav.is-open { display: flex; }
 
   .cta { padding: 12px 24px; font-size: 18px; line-height: 24px; }
@@ -526,9 +589,10 @@ a { color: inherit; text-decoration: none; }
    ===================================================== */
 
 @media (max-width: 599px) {
-  .site-header { height: 80px; padding: 0 24px; }
-  .brand__feather { width: 42px; height: 63px; }
-  .brand__wordmark { font-size: 28px; line-height: 25px; }
+  .site-header { height: 64px; padding: 0 16px 0 24px; }
+  section[id], footer[id] { scroll-margin-top: 64px; }
+  .brand__feather { width: 26px; height: 39px; }
+  .brand__wordmark { font-size: 25px; }
   .site-nav { right: 24px; }
 
   .section { gap: 24px; }
